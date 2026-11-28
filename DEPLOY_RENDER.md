@@ -50,7 +50,7 @@ Se preferir não usar o Blueprint, você pode criar o serviço manualmente:
    - **Instance Type:** `Free`
 4. Em **Advanced**, adicione as seguintes variáveis de ambiente (Environment Variables):
    - `PORT` = `8000`
-   - `JWT_SECRET_KEY` = *(clique em "Generate" para criar uma chave segura)*
+   - `JWT_SECRET_KEY` = *(obrigatória: clique em "Generate" para criar uma chave segura de pelo menos 32 caracteres. Sem ela o serviço não inicia)*
 5. Clique em **Create Web Service**.
 
 ## Como funciona a arquitetura de Deploy?
