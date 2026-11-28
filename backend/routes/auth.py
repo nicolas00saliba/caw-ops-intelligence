@@ -1,18 +1,18 @@
-import os
-
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from passlib.hash import bcrypt
 from jose import jwt
 from datetime import datetime, timedelta
 
+from config import get_jwt_secret
 from database import get_db
 from models import User
 from schemas import LoginRequest, TokenResponse
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 
-SECRET_KEY = os.environ.get("JWT_SECRET_KEY", "caw-ops-intelligence-secret-key-2024")
+# Sem valor padrão: a aplicação não sobe sem JWT_SECRET_KEY.
+SECRET_KEY = get_jwt_secret()
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 480
 

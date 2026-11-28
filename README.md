@@ -64,9 +64,15 @@ pip install -r requirements.txt
 # Popule o banco de dados com dados fictícios (120 projetos)
 python seed.py
 
+# Defina a chave do JWT (obrigatória, mínimo de 32 caracteres; sem ela o backend não sobe)
+export JWT_SECRET_KEY="$(python -c 'import secrets; print(secrets.token_urlsafe(48))')"   # Linux/Mac
+# $env:JWT_SECRET_KEY = python -c "import secrets; print(secrets.token_urlsafe(48))"        # Windows (PowerShell)
+
 # Inicie o servidor FastAPI
 python -m uvicorn main:app --reload --host 0.0.0.0 --port 8000
 ```
+
+Há um modelo das variáveis em `backend/.env.example`. Para rodar os testes do backend: `pip install -r requirements-dev.txt && python -m pytest` (a pasta `backend/tests` define uma chave fixa só para os testes).
 
 O backend estará rodando em `http://localhost:8000`. A documentação interativa da API (Swagger) pode ser acessada em `http://localhost:8000/docs`.
 
